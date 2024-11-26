@@ -8,8 +8,8 @@
  * Asset sources
  */
 
-import GameStateName from "./enums/GameStateName.js";
-import Game from "../lib/Game.js";
+import GameStateName from './enums/GameStateName.js';
+import Game from '../lib/Game.js';
 import {
 	canvas,
 	CANVAS_HEIGHT,
@@ -17,14 +17,14 @@ import {
 	context,
 	fonts,
 	images,
-	keys,
+	timer,
 	sounds,
 	stateMachine,
-} from "./globals.js";
-import PlayState from "./states/PlayState.js";
-import GameOverState from "./states/GameOverState.js";
-import VictoryState from "./states/VictoryState.js";
-import TitleScreenState from "./states/TitleScreenState.js";
+} from './globals.js';
+import PlayState from './states/PlayState.js';
+import GameOverState from './states/GameOverState.js';
+import VictoryState from './states/VictoryState.js';
+import TitleScreenState from './states/TitleScreenState.js';
 
 // Set the dimensions of the play area.
 canvas.width = CANVAS_WIDTH;
@@ -54,16 +54,13 @@ stateMachine.add(GameStateName.Play, new PlayState());
 
 stateMachine.change(GameStateName.Play);
 
-// Add event listeners for player input.
-canvas.addEventListener('keydown', event => {
-	keys[event.key] = true;
-});
-
-canvas.addEventListener('keyup', event => {
-	keys[event.key] = false;
-});
-
-const game = new Game(stateMachine, context, canvas.width, canvas.height);
+const game = new Game(
+	stateMachine,
+	context,
+	timer,
+	canvas.width,
+	canvas.height
+);
 
 game.start();
 
